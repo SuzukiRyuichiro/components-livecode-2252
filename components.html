@@ -569,6 +569,107 @@
           </div>
         </span>
       </div>
+
+      <div class="bad-ui-example">
+        <div class="d-flex justify-content-between">
+          <div class="d-flex">
+            <h2>Example #7</h2>
+            <button
+              class="btn btn-secondary ms-3"
+              onclick="
+                document
+                  .querySelector('#example7original')
+                  .classList.toggle('d-none')
+              "
+            >
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <button
+            class="btn btn-secondary"
+            onclick="
+              document.querySelector('#example7').classList.toggle('d-none')
+            "
+          >
+            Show Solution
+          </button>
+        </div>
+        <div class="d-flex justify-content-between">
+          <div class="d-flex d-none" id="example7original">
+            <div class="card">
+              <h4 class="mb-3">Create Account</h4>
+              <div class="alert alert-danger py-2" style="font-size: 14px">
+                Error
+              </div>
+              <form>
+                <div class="mb-3">
+                  <label class="form-label">Email address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    value="user@example.com"
+                    readonly
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    value="123"
+                    readonly
+                  />
+                </div>
+                <button class="btn btn-primary w-100" type="submit" disabled>
+                  Submit
+                </button>
+              </form>
+            </div>
+          </div>
+          <div class="d-flex d-none" id="example7">
+            <div class="card">
+              <h4 class="mb-3">Create Account</h4>
+              <form>
+                <div class="mb-3">
+                  <label class="form-label">Email address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    value="user@example.com"
+                    readonly
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input
+                    type="password"
+                    class="form-control is-invalid"
+                    value="123"
+                    readonly
+                  />
+                  <div class="invalid-feedback">
+                    Password is too short. It must be at least 8 characters.
+                  </div>
+                </div>
+                <button class="btn btn-primary w-100" type="submit" disabled>
+                  Submit
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <p>Answer:</p>
+        <span class="spoiler-text" onclick="this.classList.toggle('revealed')">
+          <div class="bg-white">
+            Error messages should be clear, specific, and helpful. Vague error
+            messages like "Just error" or "An error occurred" do not tell the
+            user what went wrong or how to fix it. Instead, explain the exact
+            issue (e.g., "Password must be at least 8 characters long") and
+            place the error message close to the relevant input field to provide
+            clear context.
+          </div>
+        </span>
+      </div>
     </div>
   </body>
 </html>
