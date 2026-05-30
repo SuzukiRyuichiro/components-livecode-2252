@@ -26,6 +26,27 @@
         </p>
       </div>
 
+      <!-- Start: Team Splitter Component -->
+      <div class="card p-3 mb-5">
+        <div class="mb-3">
+          <label for="namesInput" class="form-label fw-bold">Names</label>
+          <textarea id="namesInput" class="form-control" rows="5" placeholder="Enter one name per line..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="splitTeams()">Split Teams</button>
+        
+        <div class="row mt-4 d-none" id="resultsContainer">
+          <div class="col-6">
+            <h5 class="mb-2">Team 1 (<span id="team1Count">0</span>)</h5>
+            <ul class="list-group" id="team1List"></ul>
+          </div>
+          <div class="col-6">
+            <h5 class="mb-2">Team 2 (<span id="team2Count">0</span>)</h5>
+            <ul class="list-group" id="team2List"></ul>
+          </div>
+        </div>
+      </div>
+      <!-- End: Team Splitter Component -->
+
       <div class="bad-ui-example">
         <div class="d-flex justify-content-between">
           <div class="d-flex">
@@ -671,5 +692,66 @@
         </span>
       </div>
     </div>
+
+    <!-- Script for Team Splitter -->
+    <script>
+      function parseNames(text) {
+        if (!text) return [];
+        return text.split('\n')
+          .map(line => line.trim())
+          .filter(line => line.length > 0);
+      }
+
+      function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function splitTeams() {
+        const namesInput = document.getElementById('namesInput');
+        const names = parseNames(namesInput.value);
+        
+        if (names.length < 2) {
+          alert('Please enter at least 2 names to split into teams.');
+          return;
+        }
+        
+        // Shuffle the names randomly
+        const shuffled = shuffleArray(names);
+        
+        // Split down the middle
+        const half = Math.ceil(shuffled.length / 2);
+        const team1 = shuffled.slice(0, half);
+        const team2 = shuffled.slice(half);
+        
+        // Render Team 1
+        const team1List = document.getElementById('team1List');
+        team1List.innerHTML = team1.map(name => `<li class="list-group-item">${escapeHtml(name)}</li>`).join('');
+        document.getElementById('team1Count').textContent = team1.length;
+        
+        // Render Team 2
+        const team2List = document.getElementById('team2List');
+        team2List.innerHTML = team2.map(name => `<li class="list-group-item">${escapeHtml(name)}</li>`).join('');
+        document.getElementById('team2Count').textContent = team2.length;
+        
+        // Show results container
+        document.getElementById('resultsContainer').classList.remove('d-none');
+      }
+
+      function escapeHtml(text) {
+        const map = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        };
+        return text.replace(/[&<>"']/g, m => map[m]);
+      }
+    </script>
   </body>
 </html>
